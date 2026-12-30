@@ -154,13 +154,13 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
 
 .login-topbar {
   width: 100%;
-  max-width: 1280px;
   display: flex;
   justify-content: flex-end;
   align-items: center;
   gap: 10px;
+  padding: 2px 4px 0;
 }
-.login-topbar-right { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.login-topbar-right { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-left: auto; }
 
 .login-card {
   width: 100%;

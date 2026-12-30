@@ -1720,9 +1720,11 @@
       ic.classList.add('spin');
       segarkanData(true, false).finally(function () { ic.classList.remove('spin'); });
     };
-    el('btnQuickExport').onclick = function () {
-      eksporKeExcel(State.route === 'dashboard' ? 'Kependudukan' : State.route);
-    };
+    if (el('btnQuickExport')) {
+      el('btnQuickExport').onclick = function () {
+        eksporKeExcel(State.route === 'dashboard' ? 'Kependudukan' : State.route);
+      };
+    }
 
     /* Delegasi Klik Global (0-Latency Menu, CRUD, Tab, Akun, Migrasi) */
     document.addEventListener('click', function (e) {

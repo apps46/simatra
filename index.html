@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2.2.1">
+  <link rel="stylesheet" href="css/style.css?v=2.2.2">
   <style>
     /* Pengaman ukuran logo anti-cache agar tidak pernah melebar keluar bingkai */
     .emblem-box.is-logo { width: 94px !important; height: 94px !important; border-radius: 22px !important; background: #FFFFFF !important; padding: 3px !important; overflow: hidden !important; }
@@ -78,11 +78,6 @@
         <button type="button" class="icon-btn" id="btnThemeLogin" aria-label="Ubah tema terang atau gelap" title="Ubah Tema Terang / Gelap">
           <svg class="ic"><use href="#ic-sun"/></svg>
         </button>
-        <div class="clock-pill">
-          <span class="dot-online"></span>
-          <svg class="ic sm"><use href="#ic-clock"/></svg>
-          <span id="loginClock" class="tabular">00:00:00 WITA</span>
-        </div>
       </div>
     </div>
 
@@ -212,11 +207,6 @@
               <div class="wilayah-wrap" id="globalWilayahWrap">
                 <select id="selGlobalWilayah" class="wilayah-select" aria-label="Filter Wilayah Desa"></select>
               </div>
-
-              <button type="button" id="btnQuickExport" class="btn btn-violet" title="Unduh Laporan Excel (.xlsx)">
-                <svg class="ic sm"><use href="#ic-download"/></svg>
-                <span class="hide-sm">Laporan</span>
-              </button>
             </div>
           </div>
         </div>
@@ -265,8 +255,8 @@
 
   <!-- Pustaka SheetJS (.xlsx) dengan fallback ekspor bawaan bila offline -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
-  <script src="js/config.js?v=2.2.0" defer></script>
-  <script src="js/demo-data.js?v=2.2.0" defer></script>
-  <script src="js/app.js?v=2.2.0" defer></script>
+  <script src="js/config.js?v=2.2.2" defer></script>
+  <script src="js/demo-data.js?v=2.2.2" defer></script>
+  <script src="js/app.js?v=2.2.2" defer></script>
 </body>
 </html>
