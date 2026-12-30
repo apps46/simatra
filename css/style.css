@@ -175,16 +175,18 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
 
 .login-emblem { display: flex; justify-content: center; margin-bottom: 14px; }
 .emblem-box {
-  width: 88px; height: 88px;
-  border-radius: 50%;
+  width: 94px; height: 94px;
+  border-radius: 22px;
   background: #FFFFFF;
   color: #FFFFFF;
   display: grid;
   place-items: center;
-  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.35), 0 0 0 3px rgba(124, 58, 237, 0.35);
+  padding: 3px;
+  border: 2px solid rgba(124, 58, 237, 0.55);
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.32), 0 0 0 4px rgba(124, 58, 237, 0.16);
   overflow: hidden;
 }
-.emblem-box img { width: 100%; height: 100%; object-fit: cover; padding: 3px; border-radius: 50%; }
+.emblem-box img { width: 100%; height: 100%; max-width: 88px; max-height: 88px; object-fit: contain; padding: 0; border-radius: 18px; display: block; }
 
 .login-title {
   margin: 0;
@@ -324,8 +326,8 @@ input[readonly], select[disabled] {
 }
 .brand-icon {
   width: 44px; height: 44px;
-  border-radius: 50%;
-  border: 2px solid rgba(124, 58, 237, 0.4);
+  border-radius: 12px;
+  border: 1.5px solid rgba(124, 58, 237, 0.45);
   background: #FFFFFF;
   color: #FFFFFF;
   display: grid; place-items: center;
@@ -338,8 +340,10 @@ input[readonly], select[disabled] {
 .brand-logo-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
+  max-width: 40px;
+  max-height: 40px;
+  object-fit: contain;
+  border-radius: 10px;
   display: block;
 }
 .brand-name { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
@@ -480,15 +484,18 @@ html[data-theme="dark"] .nav-item.active {
   flex: 1 1 280px;
 }
 .topbar-logo {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  object-fit: cover;
+  width: 38px;
+  height: 38px;
+  max-width: 38px;
+  max-height: 38px;
+  border-radius: 10px;
+  object-fit: contain;
   background: #FFFFFF;
   padding: 2px;
   border: 1.5px solid var(--border-strong);
   box-shadow: 0 2px 8px rgba(2, 6, 23, 0.2);
   flex-shrink: 0;
+  display: block;
 }
 .topbar-heading { min-width: 0; }
 .topbar-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }

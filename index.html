@@ -6,12 +6,20 @@
   <meta name="description" content="SI-MATRA — Sistem Informasi Manajemen Data Kecamatan Mataraman, Kabupaten Banjar. Platform terpadu kependudukan, pemerintahan, LKD, profil, dan kearsipan 15 desa.">
   <meta name="theme-color" content="#06112B">
   <title>SI-MATRA — Sistem Informasi Manajemen Data Kecamatan Mataraman</title>
-  <link rel="icon" type="image/jpeg" href="assets/logo-simatra.jpg">
-  <link rel="apple-touch-icon" href="assets/logo-simatra.jpg">
+  <link rel="icon" type="image/jpeg" href="assets/logo-simatra.jpg?v=2.2.0">
+  <link rel="apple-touch-icon" href="assets/logo-simatra.jpg?v=2.2.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2.0.0">
+  <link rel="stylesheet" href="css/style.css?v=2.2.0">
+  <style>
+    /* Pengaman ukuran logo anti-cache agar tidak pernah melebar keluar bingkai */
+    .emblem-box.is-logo { width: 94px !important; height: 94px !important; border-radius: 22px !important; background: #FFFFFF !important; padding: 3px !important; overflow: hidden !important; }
+    .emblem-box.is-logo img { width: 100% !important; height: 100% !important; max-width: 88px !important; max-height: 88px !important; object-fit: contain !important; padding: 0 !important; border-radius: 18px !important; display: block !important; }
+    .brand-icon.is-logo { width: 44px !important; height: 44px !important; border-radius: 12px !important; background: #FFFFFF !important; padding: 2px !important; overflow: hidden !important; flex-shrink: 0 !important; }
+    .brand-logo-img { width: 100% !important; height: 100% !important; max-width: 40px !important; max-height: 40px !important; object-fit: contain !important; border-radius: 10px !important; display: block !important; }
+    .topbar-logo { width: 38px !important; height: 38px !important; max-width: 38px !important; max-height: 38px !important; border-radius: 10px !important; background: #FFFFFF !important; padding: 2px !important; object-fit: contain !important; flex-shrink: 0 !important; display: block !important; }
+  </style>
   <script>
     (function () {
       try {
@@ -82,7 +90,7 @@
     <div class="login-card">
       <div class="login-emblem">
         <div class="emblem-box is-logo">
-          <img id="loginLogoImg" src="assets/logo-simatra.jpg" alt="Logo Resmi SI-MATRA Kecamatan Mataraman">
+          <img id="loginLogoImg" src="assets/logo-simatra.jpg?v=2.2.0" alt="Logo Resmi SI-MATRA Kecamatan Mataraman" width="88" height="88">
           <svg id="loginLogoFallback" class="ic xl" hidden><use href="#ic-building"/></svg>
         </div>
       </div>
@@ -149,7 +157,7 @@
     <aside id="sidebar" class="sidebar" aria-label="Menu Navigasi Utama">
       <div class="brand-card">
         <button type="button" id="btnCollapseSidebar" class="brand-icon is-logo" title="Ciutkan / Lebarkan Menu" aria-label="Ciutkan atau lebarkan sidebar">
-          <img src="assets/logo-simatra.jpg" alt="Logo SI-MATRA" class="brand-logo-img">
+          <img src="assets/logo-simatra.jpg?v=2.2.0" alt="Logo SI-MATRA" class="brand-logo-img" width="40" height="40">
         </button>
         <div class="brand-text">
           <div class="brand-name">SI-MATRA</div>
@@ -175,7 +183,7 @@
             <button type="button" id="btnMobileMenu" class="icon-btn mobile-only" aria-label="Buka menu navigasi">
               <svg class="ic"><use href="#ic-menu"/></svg>
             </button>
-            <img src="assets/logo-simatra.jpg" alt="Logo SI-MATRA" class="topbar-logo">
+            <img src="assets/logo-simatra.jpg?v=2.2.0" alt="Logo SI-MATRA" class="topbar-logo" width="38" height="38">
             <div class="topbar-heading">
               <div class="topbar-title-row">
                 <h1 id="pageTitle" class="page-title">DASHBOARD EKSEKUTIF SI-MATRA</h1>
@@ -259,8 +267,8 @@
 
   <!-- Pustaka SheetJS (.xlsx) dengan fallback ekspor bawaan bila offline -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
-  <script src="js/config.js?v=2.0.0" defer></script>
-  <script src="js/demo-data.js?v=2.0.0" defer></script>
-  <script src="js/app.js?v=2.0.0" defer></script>
+  <script src="js/config.js?v=2.2.0" defer></script>
+  <script src="js/demo-data.js?v=2.2.0" defer></script>
+  <script src="js/app.js?v=2.2.0" defer></script>
 </body>
 </html>
