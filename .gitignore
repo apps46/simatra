@@ -1,0 +1,29 @@
+# ============================================================
+# .gitignore — SI-MATRA (Proteksi Backend GAS & Rahasia Lokal)
+# ============================================================
+
+# WAJIB: Jangan pernah men-deploy kode Backend Google Apps Script ke GitHub Pages
+backend/
+*.gs
+appsscript.json
+
+# Dokumen internal, PRD, prompt desain & berkas panduan lokal
+PRD_SI-MATRA.md
+UIUX_PROMPT_SI-MATRA.md
+PANDUAN-DEPLOY-GITHUB.md
+panduan-instalasi-*.html
+
+# Rahasia / environment lokal & perkakas uji
+.env
+.env.*
+*.secret*
+node_modules/
+scratch/
+*.zip
+
+# Berkas sistem operasi & editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
