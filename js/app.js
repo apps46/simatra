@@ -351,14 +351,12 @@
   /* ---------- Struktur Menu Navigasi Sidebar ---------- */
   function getMenuSpec() {
     var isKec = State.user && State.user.role === 'Kecamatan';
-    var layananItems = [
-      { id: 'Save_Arsip', label: 'Kearsipan Digital' },
-      { id: 'Ubah_Sandi', label: 'Ubah Kata Sandi' }
-    ];
+    var layananItems = [];
     if (isKec) {
-      layananItems.splice(1, 0, { id: 'Kelola_Akun', label: 'Kelola Akun 15 Desa' });
-      layananItems.splice(2, 0, { id: 'Migrasi_DB', label: 'Migrasi Database' });
+      layananItems.push({ id: 'Kelola_Akun', label: 'Kelola Akun 15 Desa' });
+      layananItems.push({ id: 'Migrasi_DB', label: 'Migrasi Database' });
     }
+    layananItems.push({ id: 'Ubah_Sandi', label: 'Ubah Kata Sandi' });
 
     return [
       { type: 'single', id: 'dashboard', label: 'Dashboard', icon: 'ic-grid' },
@@ -385,7 +383,8 @@
         type: 'group', key: 'lainnya', label: 'Lainnya', icon: 'ic-sparkles',
         children: [
           { id: 'Inovasi_Desa', label: 'Inovasi Desa' },
-          { id: 'Kesenian_Budaya', label: 'Kesenian & Budaya' }
+          { id: 'Kesenian_Budaya', label: 'Kesenian & Budaya' },
+          { id: 'Save_Arsip', label: 'Arsip Digital' }
         ]
       },
       {
@@ -1063,21 +1062,20 @@
      VIEW 4: PROFIL DESA, INOVASI, BUDAYA, KEARSIPAN & KELOLA AKUN 15 DESA
      ========================================================= */
   function renderDokumenDanArsip(modul) {
-    var isKec = State.user.role === 'Kecamatan';
     var isArsip = modul === 'Save_Arsip';
     var meta = isArsip
-      ? { title: 'KEARSIPAN DIGITAL & KELOLA AKUN 15 DESA', kicker: 'LAYANAN KEARSIPAN', sub: 'Pengelolaan Peraturan Desa (Perdes), SK Desa, dan SK Kecamatan (PDF Maks. 10 MB)' }
+      ? { title: 'ARSIP DIGITAL (PERDES & SURAT KEPUTUSAN)', kicker: 'MODUL LAINNYA • ARSIP DIGITAL', sub: 'Pengelolaan Peraturan Desa (Perdes), SK Desa, dan SK Kecamatan (PDF Maks. 10 MB)' }
       : DOKUMEN_META[modul];
 
     el('pageTitle').textContent = meta.title;
     el('pageSubtitle').textContent = meta.sub;
 
     var tabModuls = [
-      { id: 'Save_Arsip', label: 'Save_Arsip (Kearsipan)' },
-      { id: 'Prodeskel', label: 'Prodeskel' },
-      { id: 'Evdeskel', label: 'Evdeskel' },
       { id: 'Inovasi_Desa', label: 'Inovasi Desa' },
-      { id: 'Kesenian_Budaya', label: 'Kesenian & Budaya' }
+      { id: 'Kesenian_Budaya', label: 'Kesenian & Budaya' },
+      { id: 'Save_Arsip', label: 'Arsip Digital' },
+      { id: 'Prodeskel', label: 'Prodeskel' },
+      { id: 'Evdeskel', label: 'Evdeskel' }
     ];
 
     var list = rowsOf(modul).filter(function (r) { return matchSearch(r, State.search); });
@@ -1150,11 +1148,7 @@
         '<div class="table-wrap">' + tableHtml + '</div>' +
       '</div>';
 
-    if (isKec && isArsip) {
-      el('viewCanvas').innerHTML = '<div class="split-layanan">' + leftCard + buildAccountPanelHtml() + '</div>';
-    } else {
-      el('viewCanvas').innerHTML = leftCard;
-    }
+    el('viewCanvas').innerHTML = leftCard;
   }
 
   function buildAccountPanelHtml() {
@@ -1620,6 +1614,7 @@
 
     if (State.boot && State.boot.logoUrl) {
       var img = el('loginLogoImg');
+      img.onerror = function () { this.onerror = null; this.src = 'assets/logo-simatra.jpg'; };
       img.src = State.boot.logoUrl;
       img.hidden = false;
       el('loginLogoFallback').hidden = true;

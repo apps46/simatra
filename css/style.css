@@ -175,16 +175,16 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
 
 .login-emblem { display: flex; justify-content: center; margin-bottom: 14px; }
 .emblem-box {
-  width: 66px; height: 66px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #2563EB, #7C3AED);
+  width: 88px; height: 88px;
+  border-radius: 50%;
+  background: #FFFFFF;
   color: #FFFFFF;
   display: grid;
   place-items: center;
-  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.38);
+  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.35), 0 0 0 3px rgba(124, 58, 237, 0.35);
   overflow: hidden;
 }
-.emblem-box img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+.emblem-box img { width: 100%; height: 100%; object-fit: cover; padding: 3px; border-radius: 50%; }
 
 .login-title {
   margin: 0;
@@ -323,14 +323,24 @@ input[readonly], select[disabled] {
   margin-bottom: 16px;
 }
 .brand-icon {
-  width: 42px; height: 42px;
-  border-radius: 11px;
-  border: 0;
-  background: linear-gradient(135deg, #4F46E5, #7C3AED);
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 2px solid rgba(124, 58, 237, 0.4);
+  background: #FFFFFF;
   color: #FFFFFF;
   display: grid; place-items: center;
   cursor: pointer;
   flex-shrink: 0;
+  padding: 2px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(2, 6, 23, 0.25);
+}
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
 }
 .brand-name { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
 .brand-sub { font-size: 12px; font-weight: 600; color: var(--teal-bright); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 155px; }
@@ -447,28 +457,92 @@ html[data-theme="dark"] .nav-item.active {
 .main-area { min-width: 0; display: flex; flex-direction: column; }
 
 .topbar {
-  padding: 16px 24px;
+  padding: 14px 24px;
   border-bottom: 1px solid var(--border);
   background: var(--bg-surface);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
   position: sticky;
   top: 0;
   z-index: 30;
 }
-.topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.topbar-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  width: 100%;
+}
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 280px;
+}
+.topbar-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #FFFFFF;
+  padding: 2px;
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 0 2px 8px rgba(2, 6, 23, 0.2);
+  flex-shrink: 0;
+}
+.topbar-heading { min-width: 0; }
 .topbar-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .page-title {
   margin: 0;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 800;
   letter-spacing: -0.015em;
 }
 .page-subtitle { margin: 2px 0 0; font-size: 12.5px; color: var(--text-sub); }
-.topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.topbar-right-cluster {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+.title-utility-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  padding: 4px 6px;
+  border-radius: 14px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+}
+.title-utility-bar .clock-pill {
+  border: 0;
+  background: transparent;
+  min-height: 36px;
+  padding: 0 10px;
+}
+.title-utility-bar .icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+}
+.topbar-extra-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sync-icon-btn {
+  background: linear-gradient(135deg, #0D9488, #0891B2);
+  border-color: rgba(20, 184, 166, 0.45);
+  color: #FFFFFF;
+}
+.sync-icon-btn:hover {
+  filter: brightness(1.1);
+  border-color: var(--cyan);
+}
 
 .wilayah-select {
   min-height: 42px;
@@ -1077,6 +1151,13 @@ html[data-theme="dark"] .data-table thead th { color: #CBD5E1; }
 
 @media (max-width: 680px) {
   .topbar, .view-canvas { padding-inline: 14px; }
+  .topbar-left { flex: 1 1 100%; }
+  .topbar-logo { width: 34px; height: 34px; }
+  .page-title { font-size: 16px; }
+  .topbar-right-cluster { width: 100%; justify-content: space-between; }
+  .clock-pill { padding: 0 10px; font-size: 11.5px; min-height: 40px; }
+  .title-utility-bar .icon-btn { width: 40px; height: 40px; }
+  .wilayah-select { max-width: 170px; min-height: 40px; font-size: 12px; padding-inline: 10px 24px; }
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .kpi-val { font-size: 25px; }
   .bento-mid { grid-template-columns: minmax(0, 1fr); }

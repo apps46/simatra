@@ -6,6 +6,8 @@
   <meta name="description" content="SI-MATRA — Sistem Informasi Manajemen Data Kecamatan Mataraman, Kabupaten Banjar. Platform terpadu kependudukan, pemerintahan, LKD, profil, dan kearsipan 15 desa.">
   <meta name="theme-color" content="#06112B">
   <title>SI-MATRA — Sistem Informasi Manajemen Data Kecamatan Mataraman</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo-simatra.jpg">
+  <link rel="apple-touch-icon" href="assets/logo-simatra.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -79,9 +81,9 @@
 
     <div class="login-card">
       <div class="login-emblem">
-        <div class="emblem-box">
-          <img id="loginLogoImg" alt="Lambang Kecamatan Mataraman" hidden>
-          <svg id="loginLogoFallback" class="ic xl"><use href="#ic-building"/></svg>
+        <div class="emblem-box is-logo">
+          <img id="loginLogoImg" src="assets/logo-simatra.jpg" alt="Logo Resmi SI-MATRA Kecamatan Mataraman">
+          <svg id="loginLogoFallback" class="ic xl" hidden><use href="#ic-building"/></svg>
         </div>
       </div>
       <h1 class="login-title">SI-MATRA</h1>
@@ -146,8 +148,8 @@
 
     <aside id="sidebar" class="sidebar" aria-label="Menu Navigasi Utama">
       <div class="brand-card">
-        <button type="button" id="btnCollapseSidebar" class="brand-icon" title="Ciutkan / Lebarkan Menu" aria-label="Ciutkan atau lebarkan sidebar">
-          <svg class="ic"><use href="#ic-building"/></svg>
+        <button type="button" id="btnCollapseSidebar" class="brand-icon is-logo" title="Ciutkan / Lebarkan Menu" aria-label="Ciutkan atau lebarkan sidebar">
+          <img src="assets/logo-simatra.jpg" alt="Logo SI-MATRA" class="brand-logo-img">
         </button>
         <div class="brand-text">
           <div class="brand-name">SI-MATRA</div>
@@ -168,43 +170,49 @@
 
     <div class="main-area">
       <header class="topbar">
-        <div class="topbar-left">
-          <button type="button" id="btnMobileMenu" class="icon-btn mobile-only" aria-label="Buka menu navigasi">
-            <svg class="ic"><use href="#ic-menu"/></svg>
-          </button>
-          <div>
-            <div class="topbar-title-row">
-              <h1 id="pageTitle" class="page-title">DASHBOARD EKSEKUTIF SI-MATRA</h1>
-              <span id="connBadge" class="pill-badge ok"><span class="dot-online"></span> ONLINE</span>
+        <div class="topbar-head-row">
+          <div class="topbar-left">
+            <button type="button" id="btnMobileMenu" class="icon-btn mobile-only" aria-label="Buka menu navigasi">
+              <svg class="ic"><use href="#ic-menu"/></svg>
+            </button>
+            <img src="assets/logo-simatra.jpg" alt="Logo SI-MATRA" class="topbar-logo">
+            <div class="topbar-heading">
+              <div class="topbar-title-row">
+                <h1 id="pageTitle" class="page-title">DASHBOARD EKSEKUTIF SI-MATRA</h1>
+                <span id="connBadge" class="pill-badge ok"><span class="dot-online"></span> ONLINE</span>
+              </div>
+              <p id="pageSubtitle" class="page-subtitle">Pantau, Analisis &amp; Kelola Data Real-Time 15 Desa Kecamatan Mataraman</p>
             </div>
-            <p id="pageSubtitle" class="page-subtitle">Pantau, Analisis &amp; Kelola Data Real-Time 15 Desa Kecamatan Mataraman</p>
-          </div>
-        </div>
-
-        <div class="topbar-right">
-          <!-- Filter Wilayah Global (Khusus Kecamatan Super User; Terkunci untuk Desa) -->
-          <div class="wilayah-wrap" id="globalWilayahWrap">
-            <select id="selGlobalWilayah" class="wilayah-select" aria-label="Filter Wilayah Desa"></select>
           </div>
 
-          <div class="clock-pill" title="Waktu Indonesia Tengah (UTC+8)">
-            <svg class="ic sm"><use href="#ic-clock"/></svg>
-            <span id="appClock" class="tabular">00:00:00 WITA</span>
+          <!-- Ikon Jam, Mode Terang/Gelap & Sinkronisasi Tepat di Samping Kanan Judul (Responsif di Semua Menu) -->
+          <div class="topbar-right-cluster">
+            <div class="title-utility-bar" aria-label="Jam, Mode Terang, dan Sinkronisasi">
+              <div class="clock-pill" title="Waktu Indonesia Tengah (UTC+8)">
+                <svg class="ic sm"><use href="#ic-clock"/></svg>
+                <span id="appClock" class="tabular">00:00:00 WITA</span>
+              </div>
+
+              <button type="button" id="btnThemeApp" class="icon-btn" aria-label="Ganti mode terang atau gelap" title="Mode Terang / Gelap">
+                <svg class="ic" id="icThemeApp"><use href="#ic-sun"/></svg>
+              </button>
+
+              <button type="button" id="btnSync" class="icon-btn sync-icon-btn" aria-label="Sinkronisasi data terbaru" title="Sinkronisasi Data">
+                <svg class="ic" id="icSync"><use href="#ic-refresh"/></svg>
+              </button>
+            </div>
+
+            <div class="topbar-extra-tools">
+              <div class="wilayah-wrap" id="globalWilayahWrap">
+                <select id="selGlobalWilayah" class="wilayah-select" aria-label="Filter Wilayah Desa"></select>
+              </div>
+
+              <button type="button" id="btnQuickExport" class="btn btn-violet" title="Unduh Laporan Excel (.xlsx)">
+                <svg class="ic sm"><use href="#ic-download"/></svg>
+                <span class="hide-sm">Laporan</span>
+              </button>
+            </div>
           </div>
-
-          <button type="button" id="btnThemeApp" class="icon-btn" aria-label="Ganti mode terang atau gelap" title="Ubah Mode Terang / Gelap">
-            <svg class="ic" id="icThemeApp"><use href="#ic-sun"/></svg>
-          </button>
-
-          <button type="button" id="btnSync" class="btn btn-teal" title="Segarkan data terbaru dari server">
-            <svg class="ic sm" id="icSync"><use href="#ic-refresh"/></svg>
-            <span class="hide-sm">Sinkronisasi</span>
-          </button>
-
-          <button type="button" id="btnQuickExport" class="btn btn-violet" title="Unduh Laporan Excel (.xlsx)">
-            <svg class="ic sm"><use href="#ic-download"/></svg>
-            <span class="hide-sm">Laporan</span>
-          </button>
         </div>
       </header>
 
