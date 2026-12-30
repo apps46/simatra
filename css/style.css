@@ -97,6 +97,32 @@ html, body {
   background-image: var(--bg-canvas-grad);
   color: var(--text-main);
   -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar Halus & Profesional (Dark & Light Mode) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--violet);
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 
 .tabular { font-variant-numeric: tabular-nums; }
@@ -977,6 +1003,7 @@ html[data-theme="dark"] .data-table thead th { color: #CBD5E1; }
 .modal-card {
   width: min(680px, 100%);
   max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
   background: var(--bg-surface);
   border: 1px solid var(--border-strong);
   border-radius: 18px;
@@ -986,11 +1013,21 @@ html[data-theme="dark"] .data-table thead th { color: #CBD5E1; }
   overflow: hidden;
 }
 .modal-header {
-  padding: 18px 22px;
+  padding: 16px 22px;
   border-bottom: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-shrink: 0;
+  background: var(--bg-surface);
+}
+#modalForm {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  margin: 0;
 }
 .modal-title-wrap { display: flex; align-items: center; gap: 10px; }
 .modal-title-wrap h2 { margin: 0; font-size: 18px; font-weight: 700; }
@@ -1002,8 +1039,13 @@ html[data-theme="dark"] .data-table thead th { color: #CBD5E1; }
   display: grid; place-items: center;
 }
 .modal-body {
-  padding: 20px 22px;
+  padding: 18px 22px;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -1069,6 +1111,8 @@ html[data-theme="dark"] .data-table thead th { color: #CBD5E1; }
   display: flex;
   justify-content: flex-end;
   gap: 10px;
+  flex-shrink: 0;
+  background: var(--bg-surface);
 }
 
 /* Dialog Konfirmasi & Toast */

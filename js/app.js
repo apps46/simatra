@@ -1413,6 +1413,7 @@
 
     el('modalTitle').textContent = title;
     el('modalOverlay').hidden = false;
+    body.scrollTop = 0;
     pasangEventDropzone();
   }
 

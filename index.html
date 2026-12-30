@@ -11,13 +11,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2.2.2">
+  <link rel="stylesheet" href="css/style.css?v=2.2.3">
   <style>
-    /* Pengaman ukuran logo anti-cache agar tidak pernah melebar keluar bingkai */
+    /* Pengaman ukuran logo & scroll modal anti-cache */
     .emblem-box.is-logo { width: 94px !important; height: 94px !important; border-radius: 22px !important; background: #FFFFFF !important; padding: 3px !important; overflow: hidden !important; }
     .emblem-box.is-logo img { width: 100% !important; height: 100% !important; max-width: 88px !important; max-height: 88px !important; object-fit: contain !important; padding: 0 !important; border-radius: 18px !important; display: block !important; }
     .brand-icon.is-logo { width: 44px !important; height: 44px !important; border-radius: 12px !important; background: #FFFFFF !important; padding: 2px !important; overflow: hidden !important; flex-shrink: 0 !important; }
     .brand-logo-img { width: 100% !important; height: 100% !important; max-width: 40px !important; max-height: 40px !important; object-fit: contain !important; border-radius: 10px !important; display: block !important; }
+    #modalForm { display: flex !important; flex-direction: column !important; flex: 1 1 auto !important; min-height: 0 !important; overflow: hidden !important; }
+    .modal-body { flex: 1 1 auto !important; min-height: 0 !important; overflow-y: auto !important; overscroll-behavior: contain; scroll-behavior: smooth; }
+    .modal-header, .modal-footer { flex-shrink: 0 !important; }
   </style>
   <script>
     (function () {
@@ -255,8 +258,8 @@
 
   <!-- Pustaka SheetJS (.xlsx) dengan fallback ekspor bawaan bila offline -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
-  <script src="js/config.js?v=2.2.2" defer></script>
-  <script src="js/demo-data.js?v=2.2.2" defer></script>
-  <script src="js/app.js?v=2.2.2" defer></script>
+  <script src="js/config.js?v=2.2.3" defer></script>
+  <script src="js/demo-data.js?v=2.2.3" defer></script>
+  <script src="js/app.js?v=2.2.3" defer></script>
 </body>
 </html>
