@@ -8,15 +8,23 @@
     'Simpang Tiga', 'Sungai Jati', 'Surian', 'Takuti', 'Tanah Abang'
   ];
 
-  /* Koordinat artistik pin desa pada kanvas peta Kecamatan Mataraman */
+  /* Koordinat presisi 15 Desa tepat di atas Peta 3D Kecamatan Mataraman (assets/peta-3d-mataraman.png) */
   var MAP_PINS = [
-    { desa: 'Mataraman', code: 'MTR', left: '44%', top: '38%', hero: true },
-    { desa: 'Bawahan Pasar', code: 'BWP', left: '16%', top: '24%' },
-    { desa: 'Bawahan Selan', code: 'BWS', left: '22%', top: '66%' },
-    { desa: 'Gunung Ulin', code: 'GNU', left: '72%', top: '20%' },
-    { desa: 'Simpang Tiga', code: 'SPT', left: '74%', top: '64%' },
-    { desa: 'Sungai Jati', code: 'SJT', left: '46%', top: '76%' },
-    { desa: 'Takuti', code: 'TKT', left: '58%', top: '14%' }
+    { desa: 'Pematang Danau', left: '11.5%', top: '26%' },
+    { desa: 'Tanah Abang', left: '26.5%', top: '25.5%' },
+    { desa: 'Simpang Tiga', left: '42.5%', top: '18%' },
+    { desa: 'Lok Tamu', left: '49.5%', top: '24.5%' },
+    { desa: 'Pasiraman', left: '19.5%', top: '35.5%' },
+    { desa: 'Mataraman', left: '32%', top: '38.5%' },
+    { desa: 'Bawahan Seberang', left: '42.5%', top: '40%' },
+    { desa: 'Surian', left: '21.5%', top: '47.5%' },
+    { desa: 'Bawahan Selan', left: '30%', top: '50%' },
+    { desa: 'Bawahan Pasar', left: '38%', top: '48.5%' },
+    { desa: 'Takuti', left: '48%', top: '53.5%' },
+    { desa: 'Mangkalawat', left: '41%', top: '61%' },
+    { desa: 'Baru', left: '42.5%', top: '70.5%' },
+    { desa: 'Gunung Ulin', left: '51.5%', top: '72%' },
+    { desa: 'Sungai Jati', left: '71%', top: '81%' }
   ];
 
   var DEFAULT_SEEDS = [1428, 2158, 1686, 1948, 1536, 1396, 1266, 2088, 1496, 1616, 1746, 1356, 1296, 1096, 1466];
@@ -59,10 +67,12 @@
   var LPState = {
     stats: buildBaselineStats(),
     selectedDesa: 'ALL',
+    tourIdx: 5, // Mulai sorotan awal pada Desa Mataraman
     viewMode: 'BOTH',
     slideIdx: 0,
     observer: null,
-    autoSlideTimer: null
+    autoSlideTimer: null,
+    mapTourTimer: null
   };
 
   /* Ambil snapshot terakhir dari localStorage bila pernah tersimpan */
@@ -201,22 +211,64 @@
     animateValue(document.getElementById('lpCntArsip'), (s.totalArsip || 0) + (s.totalDokumen || 0));
   }
 
-  /* ---------- Render Peta Pin, Rincian Demografi Lengkap & Slider 15 Desa ---------- */
+  /* ---------- Render Peta 3D Beranimasi & Beacon 15 Desa ---------- */
+  function getActiveSpotlightDesa() {
+    if (LPState.selectedDesa && LPState.selectedDesa !== 'ALL') return LPState.selectedDesa;
+    var pin = MAP_PINS[LPState.tourIdx % MAP_PINS.length];
+    return pin ? pin.desa : 'Mataraman';
+  }
+
+  function updateMapSpotlightOnly() {
+    var wrap = document.getElementById('lpMapStage');
+    if (!wrap) return;
+    var spotDesa = getActiveSpotlightDesa();
+    var byName = {};
+    (LPState.stats.perDesa || []).forEach(function (d) { byName[d.desa] = d; });
+    var dObj = byName[spotDesa] || { desa: spotDesa, total: 0, l: 0, p: 0 };
+
+    Array.prototype.forEach.call(wrap.querySelectorAll('.lp-beacon'), function (b) {
+      b.classList.toggle('is-spot', b.getAttribute('data-pin-desa') === spotDesa);
+    });
+
+    var hudTxt = document.getElementById('lpMapHudText');
+    var hudSub = document.getElementById('lpMapHudSub');
+    if (hudTxt) hudTxt.textContent = 'Desa ' + spotDesa + ' • ' + fmt(dObj.total) + ' Jiwa';
+    if (hudSub) hudSub.textContent = 'L: ' + fmt(dObj.l) + ' | P: ' + fmt(dObj.p);
+  }
+
   function renderMapPins() {
     var wrap = document.getElementById('lpMapStage');
     if (!wrap) return;
     var byName = {};
     (LPState.stats.perDesa || []).forEach(function (d) { byName[d.desa] = d; });
+    var spotDesa = getActiveSpotlightDesa();
+    var spotObj = byName[spotDesa] || { total: 0, l: 0, p: 0 };
 
-    wrap.innerHTML = MAP_PINS.map(function (pin, i) {
+    var beaconsHtml = MAP_PINS.map(function (pin) {
       var dObj = byName[pin.desa] || { total: 0 };
-      var isAct = LPState.selectedDesa === pin.desa ? ' active' : '';
-      var heroCls = pin.hero ? ' hero-pin' : '';
-      return '<button type="button" class="lp-map-pin is-in' + heroCls + isAct + '" style="left:' + pin.left + ';top:' + pin.top + ';transition-delay:' + (i * 85) + 'ms" data-pin-desa="' + esc(pin.desa) + '">' +
-        '<span class="lp-pin-bubble"><span class="lp-pin-badge">' + esc(pin.code) + '</span><span>' + esc(pin.desa) + ' • <b>' + fmt(dObj.total) + '</b></span></span>' +
-        '<span class="lp-pin-dot-ring"></span>' +
+      var isSpot = spotDesa === pin.desa ? ' is-spot' : '';
+      return '<button type="button" class="lp-beacon' + isSpot + '" style="left:' + pin.left + ';top:' + pin.top + '" data-pin-desa="' + esc(pin.desa) + '" aria-label="Pilih Desa ' + esc(pin.desa) + '">' +
+        '<span class="lp-beacon-tag">' + esc(pin.desa) + ' • ' + fmt(dObj.total) + '</span>' +
+        '<span class="lp-beacon-core"></span>' +
       '</button>';
     }).join('');
+
+    wrap.innerHTML =
+      '<div class="lp-map3d-shadow" aria-hidden="true"></div>' +
+      '<div class="lp-map3d-OrbitWrap">' +
+        '<div class="lp-map3d-tilt" id="lpMap3dTilt">' +
+          '<img src="assets/peta-3d-mataraman.png?v=2.4.0" alt="Peta 3D Wilayah 15 Desa Kecamatan Mataraman" class="lp-map3d-img" width="640" height="512">' +
+          '<div class="lp-map3d-scan" aria-hidden="true"></div>' +
+          beaconsHtml +
+        '</div>' +
+      '</div>' +
+      '<div class="lp-map3d-hud">' +
+        '<div class="lp-hud-left">' +
+          '<span class="lp-hud-live">PETA 3D LIVE</span>' +
+          '<span class="lp-hud-text tabular" id="lpMapHudText">Desa ' + esc(spotDesa) + ' • ' + fmt(spotObj.total) + ' Jiwa</span>' +
+        '</div>' +
+        '<span class="lp-hud-sub tabular" id="lpMapHudSub">L: ' + fmt(spotObj.l) + ' | P: ' + fmt(spotObj.p) + '</span>' +
+      '</div>';
   }
 
   function renderPopulationDetail() {
@@ -496,6 +548,50 @@
     }
 
     window.addEventListener('resize', updateSliderTransform);
+
+    /* Interaksi Parallax 3D Halus Saat Kursor Bergerak di Atas Peta 3D */
+    var mapStage = document.getElementById('lpMapStage');
+    if (mapStage) {
+      mapStage.addEventListener('mousemove', function (ev) {
+        var tilt = document.getElementById('lpMap3dTilt');
+        if (!tilt) return;
+        var rect = mapStage.getBoundingClientRect();
+        var nx = ((ev.clientX - rect.left) / rect.width) - 0.5;
+        var ny = ((ev.clientY - rect.top) / rect.height) - 0.5;
+        tilt.style.transform = 'rotateY(' + (nx * 14).toFixed(2) + 'deg) rotateX(' + (-ny * 12).toFixed(2) + 'deg)';
+      });
+      mapStage.addEventListener('mouseleave', function () {
+        var tilt = document.getElementById('lpMap3dTilt');
+        if (tilt) tilt.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+    }
+
+    /* Animasi Tur Berjalan Otomatis Keliling 15 Desa di Peta 3D tiap 2,8 detik */
+    LPState.mapTourTimer = setInterval(function () {
+      var lp = document.getElementById('landingView');
+      if (!lp || lp.hidden) return;
+      if (LPState.selectedDesa !== 'ALL') return;
+      if (mapStage && mapStage.matches(':hover')) return;
+      LPState.tourIdx = (LPState.tourIdx + 1) % MAP_PINS.length;
+      updateMapSpotlightOnly();
+    }, 2800);
+
+    /* Scroll-Spy Indikator Menu Header Aktif Saat Menggulir */
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.lp-nav-links a[href^="#"]'));
+    window.addEventListener('scroll', function () {
+      var lp = document.getElementById('landingView');
+      if (!lp || lp.hidden || !navLinks.length) return;
+      var y = window.scrollY + 130;
+      var activeHref = '#lpBeranda';
+      navLinks.forEach(function (a) {
+        var id = a.getAttribute('href').slice(1);
+        var sec = document.getElementById(id);
+        if (sec && sec.offsetTop <= y) activeHref = '#' + id;
+      });
+      navLinks.forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('href') === activeHref);
+      });
+    }, { passive: true });
 
     /* Auto-slide halus tiap 5,5 detik (berhenti saat kursor di atas slider) */
     var vp = document.getElementById('lpSliderViewport');
