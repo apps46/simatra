@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2.4.0">
-  <link rel="stylesheet" href="css/landing.css?v=2.4.0">
+  <link rel="stylesheet" href="css/style.css?v=2.5.0">
+  <link rel="stylesheet" href="css/landing.css?v=2.5.0">
   <style>
     /* Pengaman ukuran logo & scroll modal anti-cache */
     .emblem-box.is-logo { width: 94px !important; height: 94px !important; border-radius: 22px !important; background: #FFFFFF !important; padding: 3px !important; overflow: hidden !important; }
@@ -199,7 +199,7 @@
       </div>
     </div>
 
-    <!-- 2. Pita Biru Statistik Beranimasi (4 Angka Utama Roll-Up) -->
+    <!-- 2. Pita Biru Statistik Beranimasi (6 Angka Utama Terpisah & Proporsional) -->
     <div class="lp-stats-band" id="lpStatsBand" data-lp="up">
       <div class="lp-container lp-stats-grid">
         <div class="lp-stat-col">
@@ -211,8 +211,16 @@
           <div class="lp-stat-lbl">Desa Terintegrasi<br>Kec. Mataraman</div>
         </div>
         <div class="lp-stat-col">
+          <div class="lp-stat-num tabular" id="lpCntAparat">0</div>
+          <div class="lp-stat-lbl">Jumlah Aparat<br>Pemerintah Desa</div>
+        </div>
+        <div class="lp-stat-col">
+          <div class="lp-stat-num tabular" id="lpCntBpd">0</div>
+          <div class="lp-stat-lbl">Jumlah Anggota<br>Kelembagaan BPD</div>
+        </div>
+        <div class="lp-stat-col">
           <div class="lp-stat-num tabular" id="lpCntLkd">0</div>
-          <div class="lp-stat-lbl">Aparatur, BPD &amp;<br>Pengurus 7 LKD</div>
+          <div class="lp-stat-lbl">Jumlah Pengurus<br>7 Lembaga (LKD)</div>
         </div>
         <div class="lp-stat-col">
           <div class="lp-stat-num tabular" id="lpCntArsip">0</div>
@@ -260,66 +268,69 @@
       </div>
     </div>
 
-    <!-- 4. Peta Sebaran 15 Desa + Data Kependudukan Lengkap -->
+    <!-- 4. Peta Sebaran 3D Luas (Interaktif Sentuh 360°) + Data Kependudukan Lengkap -->
     <div class="lp-pop-sec" id="lpDataPenduduk">
       <div class="lp-container">
-        <div class="lp-pop-hero">
-          <!-- Kanvas Peta Titik dengan Pin Desa Berdenyut -->
-          <div class="lp-map-stage" id="lpMapStage" data-lp="left" aria-label="Peta Sebaran Desa Kecamatan Mataraman"></div>
+        <!-- Judul & Penjelasan di Atas Peta -->
+        <div class="lp-pop-header" data-lp="up">
+          <span class="lp-welcome-pill" style="margin-bottom:12px">
+            <span class="dot-online"></span>
+            <span>Peta Wilayah 3D Interaktif 360° • 15 Desa</span>
+          </span>
+          <h2 class="lp-h2">Data Kependudukan Lengkap 15 Desa, Akurat &amp; Terbuka</h2>
+          <p class="lp-sub">Sentuh dan geser peta 3D di bawah ini untuk memutar tampilan hingga <b>360°</b>, klik titik desa pada peta, atau pilih wilayah melalui bar filter di bawah peta untuk melihat rincian kependudukan Kecamatan Mataraman.</p>
+        </div>
 
-          <!-- Judul & Pill Filter Interaktif -->
-          <div data-lp="right">
-            <h2 class="lp-h2">Data Kependudukan<br>Lengkap 15 Desa,<br>Akurat &amp; Terbuka</h2>
-            <p class="lp-sub">Pilih wilayah desa pada peta di samping atau gunakan filter di bawah ini untuk melihat rincian lengkap jumlah penduduk Laki-laki, Perempuan, mutasi bulanan, serta tabel komparasi seluruh 15 desa di Kecamatan Mataraman.</p>
+        <!-- Panggung Peta 3D Lebih Luas (Diam Saat Tidak Disentuh, Putar 360° Saat Disentuh/Digeser) -->
+        <div class="lp-map-stage" id="lpMapStage" data-lp="up" data-delay="80" aria-label="Peta 3D Interaktif 360 Derajat Kecamatan Mataraman"></div>
 
-            <div class="lp-search-pill-bar" data-lp="up" data-delay="140">
-              <div class="lp-pill-field">
-                <span class="lp-pill-ic"><svg class="ic sm"><use href="#ic-home"/></svg></span>
-                <div class="lp-pill-meta">
-                  <label for="lpSelDesa">Wilayah Desa</label>
-                  <select id="lpSelDesa"></select>
-                </div>
+        <!-- Bar Pilihan Wilayah Desa & Rincian Tampilan di Bawah Peta -->
+        <div class="lp-pop-controls-wrap" data-lp="up" data-delay="130">
+          <div class="lp-search-pill-bar">
+            <div class="lp-pill-field">
+              <span class="lp-pill-ic"><svg class="ic sm"><use href="#ic-home"/></svg></span>
+              <div class="lp-pill-meta">
+                <label for="lpSelDesa">Wilayah Desa</label>
+                <select id="lpSelDesa"></select>
               </div>
-              <div class="lp-pill-field">
-                <span class="lp-pill-ic"><svg class="ic sm"><use href="#ic-grid"/></svg></span>
-                <div class="lp-pill-meta">
-                  <label for="lpSelMode">Rincian Tampilan</label>
-                  <select id="lpSelMode">
-                    <option value="BOTH">Kartu Demografi &amp; Tabel 15 Desa</option>
-                    <option value="TABLE_ONLY">Fokus Tabel Lengkap 15 Desa</option>
-                  </select>
-                </div>
-              </div>
-              <button type="button" class="lp-circle-go" id="lpBtnInspectPop" title="Tampilkan Rincian Data" aria-label="Tampilkan Rincian Data">
-                <svg class="ic sm"><use href="#ic-search"/></svg>
-              </button>
             </div>
+            <div class="lp-pill-field">
+              <span class="lp-pill-ic"><svg class="ic sm"><use href="#ic-grid"/></svg></span>
+              <div class="lp-pill-meta">
+                <label for="lpSelMode">Rincian Tampilan</label>
+                <select id="lpSelMode">
+                  <option value="BOTH">Kartu Statistik &amp; Tabel 15 Desa</option>
+                  <option value="TABLE_ONLY">Fokus Tabel Kependudukan 15 Desa</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" class="lp-circle-go" id="lpBtnInspectPop" title="Tampilkan Rincian Data" aria-label="Tampilkan Rincian Data">
+              <svg class="ic sm"><use href="#ic-search"/></svg>
+            </button>
           </div>
         </div>
 
-        <!-- Panel Rincian Data Penduduk Lengkap (8 Kartu + Tabel 15 Desa) -->
+        <!-- Panel Rincian Data Penduduk Lengkap (Kartu Terpisah + Tabel Kependudukan 15 Desa) -->
         <div class="lp-pop-detail-box" id="lpPopDetailBox" data-lp="up">
           <div class="lp-pop-detail-head">
             <div>
-              <span class="pill-badge teal">STATISTIK KEPENDUDUKAN SI-MATRA</span>
+              <span class="pill-badge teal">STATISTIK KEPENDUDUKAN &amp; KELEMBAGAAN SI-MATRA</span>
               <h3 id="lpPopScopeTitle" style="margin:6px 0 0;font-size:20px;font-weight:800">Akumulasi Seluruh 15 Desa Kecamatan Mataraman</h3>
             </div>
             <button type="button" class="lp-pill-btn outline" data-open-login="1">Kelola Data (Operator) →</button>
           </div>
 
-          <div id="lpDemogCards" class="lp-demog-cards"></div>
+          <div id="lpDemogCards" class="lp-demog-cards-stack"></div>
 
           <div class="lp-desa-table-wrap">
             <table class="lp-desa-table">
               <thead>
                 <tr>
-                  <th>No</th>
+                  <th style="width:64px">No</th>
                   <th>Nama Desa</th>
                   <th class="num">Laki-Laki (L)</th>
                   <th class="num">Perempuan (P)</th>
                   <th class="num">Total Penduduk</th>
-                  <th class="num">Aparatur &amp; LKD</th>
-                  <th>Proporsi Wilayah</th>
                 </tr>
               </thead>
               <tbody id="lpDesaTableBody"></tbody>
@@ -676,9 +687,9 @@
 
   <!-- Pustaka SheetJS (.xlsx) dengan fallback ekspor bawaan bila offline -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
-  <script src="js/config.js?v=2.4.0" defer></script>
-  <script src="js/demo-data.js?v=2.4.0" defer></script>
-  <script src="js/landing.js?v=2.4.0" defer></script>
-  <script src="js/app.js?v=2.4.0" defer></script>
+  <script src="js/config.js?v=2.5.0" defer></script>
+  <script src="js/demo-data.js?v=2.5.0" defer></script>
+  <script src="js/landing.js?v=2.5.0" defer></script>
+  <script src="js/app.js?v=2.5.0" defer></script>
 </body>
 </html>
