@@ -11,7 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2.2.3">
+  <link rel="stylesheet" href="css/style.css?v=2.3.0">
+  <link rel="stylesheet" href="css/landing.css?v=2.3.0">
   <style>
     /* Pengaman ukuran logo & scroll modal anti-cache */
     .emblem-box.is-logo { width: 94px !important; height: 94px !important; border-radius: 22px !important; background: #FFFFFF !important; padding: 3px !important; overflow: hidden !important; }
@@ -72,10 +73,427 @@
   </svg>
 
   <!-- =========================================================
+       0. LANDING PAGE PUBLIK SI-MATRA (ANIMASI & DATA PENDUDUK LENGKAP)
+       ========================================================= -->
+  <section id="landingView" class="landing-root" aria-label="Halaman Utama SI-MATRA Kecamatan Mataraman">
+    <!-- Navbar Landing Page -->
+    <div class="lp-navbar-wrap">
+      <div class="lp-container lp-navbar" data-lp="down">
+        <a href="#lpBeranda" class="lp-brand">
+          <img src="assets/logo-simatra.jpg?v=2.3.0" alt="Logo SI-MATRA" class="lp-brand-logo" width="42" height="42">
+          <span class="lp-brand-name">SI-MATRA<span>.</span></span>
+        </a>
+
+        <nav class="lp-nav-links" aria-label="Navigasi Landing Page">
+          <a href="#lpBeranda" class="active">Beranda</a>
+          <a href="#lpTentang">Tentang Aplikasi</a>
+          <a href="#lpDataPenduduk">Data Penduduk</a>
+          <a href="#lpSinergi">Kelembagaan</a>
+          <a href="#lpProfil15Desa">15 Desa</a>
+          <a href="#lpFaq">FAQ</a>
+        </nav>
+
+        <div class="lp-nav-actions">
+          <button type="button" class="icon-btn" id="btnThemeLanding" aria-label="Ubah tema terang atau gelap" title="Mode Terang / Gelap">
+            <svg class="ic"><use href="#ic-sun"/></svg>
+          </button>
+          <button type="button" class="lp-pill-btn dark" data-open-login="1">Login</button>
+          <a href="#lpDataPenduduk" class="lp-pill-btn outline hide-sm">Data Publik</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. Hero Section: Selamat Datang + Penjelasan Aplikasi + Floating Device Preview -->
+    <div class="lp-hero" id="lpBeranda">
+      <div class="lp-container lp-hero-grid">
+        <div>
+          <div class="lp-welcome-pill" data-lp="up" data-delay="40">
+            <span class="dot-online"></span>
+            <span>Selamat Datang di Portal Resmi Kecamatan Mataraman</span>
+          </div>
+
+          <div class="lp-hero-title-wrap" data-lp="up" data-delay="120">
+            <svg class="lp-curl-doodle lp-stroke-draw" viewBox="0 0 70 56" fill="none">
+              <path d="M8 32 C16 14, 34 8, 42 22 C46 29, 36 36, 31 28 C27 21, 44 12, 62 24" stroke="#0057D9" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M16 8 L19 18 M4 16 L14 22 M29 4 L27 15" stroke="#0057D9" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <h1 class="lp-hero-h1">
+              <span class="line">Satu Data Terpadu</span>
+              <span class="line">Kecamatan Mataraman</span>
+              <span class="line lp-underline-wrap">
+                Cepat &amp; Transparan!
+                <svg class="lp-brush-svg lp-stroke-draw" viewBox="0 0 360 16" fill="none" preserveAspectRatio="none">
+                  <path d="M4 11 C92 4, 244 3, 356 10" stroke="#F97316" stroke-width="5.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </h1>
+          </div>
+
+          <p class="lp-hero-desc" data-lp="up" data-delay="220">
+            <b>SI-MATRA</b> (<i>Sistem Informasi Manajemen Data Kecamatan Mataraman, Kabupaten Banjar</i>) adalah platform digital terpusat untuk mengelola, memantau, serta menyajikan rekapitulasi kependudukan, aparatur desa, BPD, 7 Lembaga Kemasyarakatan Desa (LKD), inovasi, budaya, dan arsip hukum di <b>15 desa</b> secara <i>real-time</i>.
+          </p>
+
+          <div class="lp-hero-ctas" data-lp="up" data-delay="310">
+            <button type="button" class="lp-pill-btn dark" data-open-login="1">Masuk ke Sistem →</button>
+            <a href="#lpDataPenduduk" class="lp-pill-btn outline">Lihat Data Penduduk Lengkap</a>
+          </div>
+        </div>
+
+        <!-- Pratinjau Perangkat Melayang (Floating Mockup seperti di Video) -->
+        <div class="lp-phone-stage" data-lp="phone" data-delay="180">
+          <svg class="lp-swirl-bg lp-stroke-draw" viewBox="0 0 420 420" fill="none">
+            <path d="M30 330 C110 240, 140 370, 220 290 C300 210, 260 95, 385 75" stroke="#38BDF8" stroke-width="2" stroke-dasharray="6 6"/>
+          </svg>
+
+          <div class="lp-float-tag t-right">
+            <span class="dot-online"></span>
+            <span>15 Desa Terhubung Aktif</span>
+          </div>
+
+          <div class="lp-phone-float">
+            <div class="lp-phone-frame">
+              <div class="lp-phone-screen">
+                <div class="lp-phone-notch"></div>
+                <div class="lp-phone-top">
+                  <span class="lp-phone-chip">SI-MATRA LIVE</span>
+                  <span style="font-size:11px;font-weight:700;color:#64748B">Kab. Banjar</span>
+                </div>
+                <div class="lp-phone-title">Ringkasan Data<br>Kecamatan Mataraman.</div>
+                <div class="lp-phone-cards">
+                  <div class="lp-mini-card c1">
+                    <small>Total Penduduk</small>
+                    <b id="lpPhonePop" class="tabular">24.572</b>
+                    <small style="margin-top:4px">15 Desa Aktif</small>
+                  </div>
+                  <div class="lp-mini-card c2">
+                    <small>Mutasi Masuk</small>
+                    <b id="lpPhoneMut" class="tabular">+111</b>
+                    <small style="margin-top:4px">Lahir &amp; Datang</small>
+                  </div>
+                </div>
+                <div class="lp-phone-sched">
+                  <div style="font-size:11px;font-weight:800;color:#0F172A">Layanan Terintegrasi</div>
+                  <div class="lp-phone-sched-row">
+                    <span>📊 Kependudukan &amp; LKD</span>
+                    <span class="lp-phone-chip">Real-Time</span>
+                  </div>
+                  <div class="lp-phone-sched-row">
+                    <span>📑 Arsip Perdes &amp; SK PDF</span>
+                    <span style="font-weight:700;color:#16A34A">10 MB</span>
+                  </div>
+                </div>
+                <div class="lp-phone-bar">
+                  <span style="color:#0057D9;font-weight:800">●</span>
+                  <span class="lp-phone-fab">★</span>
+                  <span style="color:#94A3B8;font-weight:800">●</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lp-float-tag t-left">
+            <span style="color:#16A34A;font-size:16px">✓</span>
+            <span>Terverifikasi Pemerintah Kecamatan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Pita Biru Statistik Beranimasi (4 Angka Utama Roll-Up) -->
+    <div class="lp-stats-band" id="lpStatsBand" data-lp="up">
+      <div class="lp-container lp-stats-grid">
+        <div class="lp-stat-col">
+          <div class="lp-stat-num tabular" id="lpCntPop">0</div>
+          <div class="lp-stat-lbl">Total Penduduk<br>Jiwa Terdata</div>
+        </div>
+        <div class="lp-stat-col">
+          <div class="lp-stat-num tabular" id="lpCntDesa">15</div>
+          <div class="lp-stat-lbl">Desa Terintegrasi<br>Kec. Mataraman</div>
+        </div>
+        <div class="lp-stat-col">
+          <div class="lp-stat-num tabular" id="lpCntLkd">0</div>
+          <div class="lp-stat-lbl">Aparatur, BPD &amp;<br>Pengurus 7 LKD</div>
+        </div>
+        <div class="lp-stat-col">
+          <div class="lp-stat-num tabular" id="lpCntArsip">0</div>
+          <div class="lp-stat-lbl">Dokumen Profil &amp;<br>Arsip Hukum PDF</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Tentang & Keunggulan Aplikasi SI-MATRA (4 Kolom dengan Ikon Pop-In) -->
+    <div class="lp-features-sec" id="lpTentang">
+      <div class="lp-container lp-features-grid">
+        <div data-lp="left">
+          <div class="lp-sec-heading">
+            <svg class="lp-ray-doodle lp-stroke-draw" viewBox="0 0 32 32" fill="none">
+              <path d="M18 4 L20 13 M6 10 L14 16 M4 22 L13 21" stroke="#0057D9" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            <h2 class="lp-h2">Transformasi Data<br>Kecamatan &amp; Desa!</h2>
+          </div>
+          <p class="lp-sub">Dirancang khusus untuk mempercepat kompilasi laporan bulanan, menjaga keakuratan demografi, dan mengamankan dokumen resmi 15 desa.</p>
+        </div>
+
+        <div class="lp-feat-card" data-lp="pop" data-delay="90">
+          <div class="lp-feat-illust" style="background:linear-gradient(135deg,#DBEAFE,#BFDBFE);color:#0057D9">
+            <svg class="ic xl"><use href="#ic-users"/></svg>
+          </div>
+          <h3>Demografi Presisi</h3>
+          <p>Kalkulasi otomatis penduduk bulan lalu, kelahiran, kematian, pendatang, dan pindah per RT/RW lengkap rincian Laki-laki &amp; Perempuan.</p>
+        </div>
+
+        <div class="lp-feat-card" data-lp="pop" data-delay="190">
+          <div class="lp-feat-illust" style="background:linear-gradient(135deg,#FFEDD5,#FED7AA);color:#EA580C">
+            <svg class="ic xl"><use href="#ic-network"/></svg>
+          </div>
+          <h3>Pemdes &amp; SK Kolektif LKD</h3>
+          <p>Basis data Aparatur Desa, BPD, RT, Satlinmas, PKK, Posyandu, BUMDes, Karang Taruna, dan Gapoktan dengan pewarisan SK Kolektif cerdas.</p>
+        </div>
+
+        <div class="lp-feat-card" data-lp="pop" data-delay="290">
+          <div class="lp-feat-illust" style="background:linear-gradient(135deg,#DCFCE7,#BBF7D0);color:#15803D">
+            <svg class="ic xl"><use href="#ic-archive"/></svg>
+          </div>
+          <h3>Arsip Digital &amp; Ekspor Excel</h3>
+          <p>Penyimpanan awan PDF hingga 10 MB untuk Perdes, SK Desa, SK Kecamatan, Prodeskel, Evdeskel, Inovasi, Budaya &amp; unduh laporan Excel instan.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Peta Sebaran 15 Desa + Data Kependudukan Lengkap -->
+    <div class="lp-pop-sec" id="lpDataPenduduk">
+      <div class="lp-container">
+        <div class="lp-pop-hero">
+          <!-- Kanvas Peta Titik dengan Pin Desa Berdenyut -->
+          <div class="lp-map-stage" id="lpMapStage" data-lp="left" aria-label="Peta Sebaran Desa Kecamatan Mataraman"></div>
+
+          <!-- Judul & Pill Filter Interaktif -->
+          <div data-lp="right">
+            <h2 class="lp-h2">Data Kependudukan<br>Lengkap 15 Desa,<br>Akurat &amp; Terbuka</h2>
+            <p class="lp-sub">Pilih wilayah desa pada peta di samping atau gunakan filter di bawah ini untuk melihat rincian lengkap jumlah penduduk Laki-laki, Perempuan, mutasi bulanan, serta tabel komparasi seluruh 15 desa di Kecamatan Mataraman.</p>
+
+            <div class="lp-search-pill-bar" data-lp="up" data-delay="140">
+              <div class="lp-pill-field">
+                <span class="lp-pill-ic"><svg class="ic sm"><use href="#ic-home"/></svg></span>
+                <div class="lp-pill-meta">
+                  <label for="lpSelDesa">Wilayah Desa</label>
+                  <select id="lpSelDesa"></select>
+                </div>
+              </div>
+              <div class="lp-pill-field">
+                <span class="lp-pill-ic"><svg class="ic sm"><use href="#ic-grid"/></svg></span>
+                <div class="lp-pill-meta">
+                  <label for="lpSelMode">Rincian Tampilan</label>
+                  <select id="lpSelMode">
+                    <option value="BOTH">Kartu Demografi &amp; Tabel 15 Desa</option>
+                    <option value="TABLE_ONLY">Fokus Tabel Lengkap 15 Desa</option>
+                  </select>
+                </div>
+              </div>
+              <button type="button" class="lp-circle-go" id="lpBtnInspectPop" title="Tampilkan Rincian Data" aria-label="Tampilkan Rincian Data">
+                <svg class="ic sm"><use href="#ic-search"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Rincian Data Penduduk Lengkap (8 Kartu + Tabel 15 Desa) -->
+        <div class="lp-pop-detail-box" id="lpPopDetailBox" data-lp="up">
+          <div class="lp-pop-detail-head">
+            <div>
+              <span class="pill-badge teal">STATISTIK KEPENDUDUKAN SI-MATRA</span>
+              <h3 id="lpPopScopeTitle" style="margin:6px 0 0;font-size:20px;font-weight:800">Akumulasi Seluruh 15 Desa Kecamatan Mataraman</h3>
+            </div>
+            <button type="button" class="lp-pill-btn outline" data-open-login="1">Kelola Data (Operator) →</button>
+          </div>
+
+          <div id="lpDemogCards" class="lp-demog-cards"></div>
+
+          <div class="lp-desa-table-wrap">
+            <table class="lp-desa-table">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama Desa</th>
+                  <th class="num">Laki-Laki (L)</th>
+                  <th class="num">Perempuan (P)</th>
+                  <th class="num">Total Penduduk</th>
+                  <th class="num">Aparatur &amp; LKD</th>
+                  <th>Proporsi Wilayah</th>
+                </tr>
+              </thead>
+              <tbody id="lpDesaTableBody"></tbody>
+              <tfoot id="lpDesaTableFoot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Sinergi Pemerintahan & Kelembagaan 15 Desa (Orbiting Hub Animation) -->
+    <div class="lp-comm-sec" id="lpSinergi">
+      <div class="lp-container lp-comm-grid">
+        <div data-lp="left">
+          <div class="lp-sec-heading">
+            <svg class="lp-ray-doodle right lp-stroke-draw" viewBox="0 0 32 32" fill="none">
+              <path d="M10 5 L8 14 M22 9 L15 16 M26 21 L17 21" stroke="#F97316" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            <h2 class="lp-h2">Sinergi Kecamatan &amp;<br>15 Pemerintah Desa,<br>Tanpa Menunda.</h2>
+          </div>
+          <p class="lp-sub" style="margin-bottom:24px">Operator masing-masing desa dapat memperbarui data kependudukan, perangkat desa, pengurus Karang Taruna, Posyandu, PKK, BUMDes, Gapoktan, hingga mengarsipkan Perdes dari kantor desa secara mandiri dan langsung terpantau di tingkat Kecamatan.</p>
+          <button type="button" class="lp-pill-btn dark" data-open-login="1">Masuk Portal Operator</button>
+        </div>
+
+        <div class="lp-orbit-stage" data-lp="pop" data-delay="120" aria-hidden="true">
+          <div class="lp-orbit-center">
+            <img src="assets/logo-simatra.jpg?v=2.3.0" alt="Logo Pusat SI-MATRA" width="100" height="100">
+          </div>
+          <div class="lp-orbit-node" style="top:12%;left:14%">
+            <div class="lp-node-circle" style="background:linear-gradient(135deg,#0D9488,#10B981)">APR</div>
+            <span class="lp-speech">Aparatur Aktif!</span>
+          </div>
+          <div class="lp-orbit-node" style="top:10%;right:12%;animation-delay:0.7s">
+            <span class="lp-speech">15 Desa Online!</span>
+            <div class="lp-node-circle" style="background:linear-gradient(135deg,#2563EB,#06B6D4)">15D</div>
+          </div>
+          <div class="lp-orbit-node" style="bottom:14%;left:10%;animation-delay:1.3s">
+            <div class="lp-node-circle" style="background:linear-gradient(135deg,#7C3AED,#6366F1)">KTR</div>
+            <span class="lp-speech">SK Kolektif LKD!</span>
+          </div>
+          <div class="lp-orbit-node" style="bottom:12%;right:12%;animation-delay:1.9s">
+            <span class="lp-speech">Arsip PDF 10MB!</span>
+            <div class="lp-node-circle" style="background:linear-gradient(135deg,#D97706,#F59E0B)">ARS</div>
+          </div>
+          <div class="lp-orbit-node" style="top:46%;left:2%;animation-delay:0.4s">
+            <div class="lp-node-circle" style="background:linear-gradient(135deg,#0284C7,#38BDF8)">BPD</div>
+          </div>
+          <div class="lp-orbit-node" style="top:46%;right:2%;animation-delay:1.5s">
+            <div class="lp-node-circle" style="background:linear-gradient(135deg,#EA580C,#FB923C)">PKK</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Carousel Profil & Statistik 15 Desa (Slider Panah Kiri-Kanan) -->
+    <div class="lp-slider-sec" id="lpProfil15Desa">
+      <div class="lp-container">
+        <div class="lp-slider-head" data-lp="up">
+          <div class="lp-sec-heading">
+            <svg class="lp-ray-doodle lp-stroke-draw" viewBox="0 0 32 32" fill="none">
+              <path d="M18 4 L20 13 M6 10 L14 16 M4 22 L13 21" stroke="#0057D9" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            <h2 class="lp-h2" style="margin:0">Profil &amp; Populasi<br>15 Desa Mataraman.</h2>
+          </div>
+          <div class="lp-slider-arrows">
+            <button type="button" class="lp-arrow-btn prev" id="lpBtnPrevSlide" aria-label="Geser ke desa sebelumnya">←</button>
+            <button type="button" class="lp-arrow-btn next" id="lpBtnNextSlide" aria-label="Geser ke desa berikutnya">→</button>
+          </div>
+        </div>
+
+        <div class="lp-slider-viewport" id="lpSliderViewport" data-lp="up" data-delay="120">
+          <div class="lp-slider-track" id="lpSliderTrack"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. FAQ Interaktif & Pencarian Cepat Desa (Animasi Pill Expand) -->
+    <div class="lp-faq-sec" id="lpFaq">
+      <div class="lp-container lp-faq-grid">
+        <div data-lp="left">
+          <div class="lp-sec-heading">
+            <svg class="lp-ray-doodle right lp-stroke-draw" viewBox="0 0 32 32" fill="none">
+              <path d="M10 5 L8 14 M22 9 L15 16 M26 21 L17 21" stroke="#F97316" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            <h2 class="lp-h2">Ada Pertanyaan<br>Tentang SI-MATRA?</h2>
+          </div>
+          <p class="lp-sub">Ketik nama salah satu desa di Kecamatan Mataraman untuk langsung menyorot data kependudukan desa tersebut, atau baca panduan singkat di samping.</p>
+
+          <form id="lpQuickDesaForm" class="lp-quick-desa-form" data-lp="pill" data-delay="160">
+            <input type="text" id="lpQuickDesaInput" placeholder="Ketik nama desa (mis. Mataraman, Takuti)...">
+            <button type="submit" class="lp-pill-btn dark">Cari Desa</button>
+          </form>
+        </div>
+
+        <div class="lp-faq-list" data-lp="right" data-delay="100">
+          <div style="font-size:15px;font-weight:700;margin-bottom:10px">Pertanyaan umum seputar layanan data SI-MATRA:</div>
+
+          <div class="lp-faq-item open">
+            <button type="button" class="lp-faq-q"><span>Apa fungsi utama aplikasi SI-MATRA Kecamatan Mataraman?</span><span class="lp-faq-arrow">→</span></button>
+            <div class="lp-faq-a">SI-MATRA menyatukan pelaporan data kependudukan bulanan, biodata aparatur pemdes &amp; BPD, 7 Lembaga Kemasyarakatan Desa (RT, Linmas, PKK, Posyandu, BUMDes, Karang Taruna, Gapoktan), profil desa, inovasi, budaya, serta arsip Perdes &amp; SK di 15 desa wilayah Kecamatan Mataraman.</div>
+          </div>
+
+          <div class="lp-faq-item">
+            <button type="button" class="lp-faq-q"><span>Bagaimana perhitungan penduduk bulan ini dijaga keakuratannya?</span><span class="lp-faq-arrow">→</span></button>
+            <div class="lp-faq-a">Setiap laporan RT/RW dihitung otomatis memakai rumus baku: Penduduk Bulan Ini = Bulan Lalu + Lahir + Datang − Meninggal − Pindah (dirinci Laki-laki dan Perempuan) serta mengakumulasi periode terbaru agar tidak terjadi penghitungan ganda.</div>
+          </div>
+
+          <div class="lp-faq-item">
+            <button type="button" class="lp-faq-q"><span>Siapa saja yang memiliki akses masuk (Login) ke dashboard pengelolaan?</span><span class="lp-faq-arrow">→</span></button>
+            <div class="lp-faq-a">Terdapat dua tingkat hak akses resmi: Super User Kecamatan Mataraman (memantau &amp; mengelola akumulasi 15 desa serta SK Kecamatan) dan Operator 15 Desa (mengelola data &amp; arsip wilayah desanya masing-masing).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. Footer Biru Royal Penuh -->
+    <footer class="lp-footer">
+      <div class="lp-container">
+        <div class="lp-footer-grid" data-lp="up">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+              <img src="assets/logo-simatra.jpg?v=2.3.0" alt="Logo SI-MATRA" width="38" height="38" style="border-radius:10px;background:#FFF;padding:2px">
+              <b style="font-size:19px">SI-MATRA.</b>
+            </div>
+            <p>Sistem Informasi Manajemen Data Pemerintah Kecamatan Mataraman, Kabupaten Banjar, Provinsi Kalimantan Selatan.</p>
+          </div>
+
+          <div>
+            <h4>Navigasi</h4>
+            <ul>
+              <li><a href="#lpBeranda">Beranda</a></li>
+              <li><a href="#lpTentang">Tentang Aplikasi</a></li>
+              <li><a href="#lpDataPenduduk">Data Penduduk</a></li>
+              <li><a href="#lpProfil15Desa">Profil 15 Desa</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Modul Utama</h4>
+            <ul>
+              <li><a href="#lpDataPenduduk">Rekap Kependudukan</a></li>
+              <li><a href="#lpSinergi">Aparatur &amp; BPD</a></li>
+              <li><a href="#lpSinergi">7 Lembaga LKD</a></li>
+              <li><a href="#lpTentang">Arsip Digital 10 MB</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Wilayah 15 Desa</h4>
+            <ul>
+              <li><span>Mataraman, Bawahan Pasar</span></li>
+              <li><span>Bawahan Selan, Seberang</span></li>
+              <li><span>Baru, Gunung Ulin, Takuti</span></li>
+              <li><span>&amp; 8 Desa Lainnya</span></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Portal Akses</h4>
+            <p>Kecamatan Mataraman<br>Kabupaten Banjar • WITA</p>
+            <button type="button" class="lp-pill-btn dark" style="margin-top:8px;background:#FFFFFF;color:#0052CC" data-open-login="1">Login Operator →</button>
+          </div>
+        </div>
+        <div class="lp-footer-copy">© Pemerintah Kecamatan Mataraman, Kabupaten Banjar. Seluruh hak cipta dilindungi.</div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- =========================================================
        1. PORTAL LOGIN RESMI SI-MATRA
        ========================================================= -->
-  <section id="loginView" class="login-screen" aria-label="Portal Login Resmi SI-MATRA">
+  <section id="loginView" class="login-screen" aria-label="Portal Login Resmi SI-MATRA" hidden>
     <div class="login-topbar">
+      <button type="button" class="btn btn-outline btn-sm" id="btnBackToLanding">← Halaman Utama</button>
       <div id="demoBadgeLogin" class="pill-badge warn" hidden>MODE SIMULASI DEMO 15 DESA</div>
       <div class="login-topbar-right">
         <button type="button" class="icon-btn" id="btnThemeLogin" aria-label="Ubah tema terang atau gelap" title="Ubah Tema Terang / Gelap">
@@ -258,8 +676,9 @@
 
   <!-- Pustaka SheetJS (.xlsx) dengan fallback ekspor bawaan bila offline -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
-  <script src="js/config.js?v=2.2.3" defer></script>
-  <script src="js/demo-data.js?v=2.2.3" defer></script>
-  <script src="js/app.js?v=2.2.3" defer></script>
+  <script src="js/config.js?v=2.3.0" defer></script>
+  <script src="js/demo-data.js?v=2.3.0" defer></script>
+  <script src="js/landing.js?v=2.3.0" defer></script>
+  <script src="js/app.js?v=2.3.0" defer></script>
 </body>
 </html>

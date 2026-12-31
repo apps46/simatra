@@ -152,7 +152,7 @@
   function updateThemeIcons() {
     var cur = document.documentElement.getAttribute('data-theme') || 'dark';
     var href = cur === 'dark' ? '#ic-sun' : '#ic-moon';
-    ['btnThemeLogin', 'btnThemeApp'].forEach(function (id) {
+    ['btnThemeLanding', 'btnThemeLogin', 'btnThemeApp'].forEach(function (id) {
       var b = el(id);
       if (b) $('use', b).setAttribute('href', href);
     });
@@ -301,6 +301,9 @@
           sessionStorage.setItem('simatra_db_' + State.user.username, JSON.stringify(State.db));
         }
       } catch (e) {}
+      if (window.SIMATRA_LANDING && window.SIMATRA_LANDING.syncFromBundle) {
+        window.SIMATRA_LANDING.syncFromBundle(bundle);
+      }
     },
     pulihkan: function () {
       try {
@@ -332,7 +335,12 @@
       State.user = null;
       State.db = { tables: {}, users: [], logs48h: [] };
       el('appShell').hidden = true;
-      el('loginView').hidden = false;
+      if (el('landingView')) {
+        el('loginView').hidden = true;
+        el('landingView').hidden = false;
+      } else {
+        el('loginView').hidden = false;
+      }
       if (pesan) toast(pesan, 'warn');
     }
   };
@@ -1602,6 +1610,7 @@
      INISIALISASI EVENT DELEGATION & BOOTSTRAP APLIKASI
      ========================================================= */
   function masukKeShell() {
+    if (el('landingView')) el('landingView').hidden = true;
     el('loginView').hidden = true;
     el('appShell').hidden = false;
     var badge = el('connBadge');

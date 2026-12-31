@@ -247,6 +247,35 @@
       }
 
       function execSingle(a, pay, usr) {
+        if (a === 'public.landing') {
+          var pop = st.tables.Kependudukan || [];
+          var lat = {};
+          pop.forEach(function (r) {
+            var k = r.Desa + '|' + r.RT_RW;
+            if (!lat[k] || r.Periode >= lat[k].Periode) lat[k] = r;
+          });
+          var peta = {};
+          DESA_15.forEach(function (d) { peta[d] = { desa: d, l: 0, p: 0, total: 0, rtTerlapor: 0, aparatur: 0, lkd: 0, arsip: 0 }; });
+          var tl = 0, tp = 0;
+          Object.keys(lat).forEach(function (k) {
+            var r = lat[k], l = +r.Ini_L || 0, p2 = +r.Ini_P || 0;
+            tl += l; tp += p2;
+            if (peta[r.Desa]) { peta[r.Desa].l += l; peta[r.Desa].p += p2; peta[r.Desa].total += l + p2; peta[r.Desa].rtTerlapor++; }
+          });
+          return {
+            ok: true,
+            data: {
+              totalPenduduk: tl + tp, totalL: tl, totalP: tp, jumlahDesa: 15,
+              totalRtTerlapor: Object.keys(lat).length,
+              totalAparatur: (st.tables.Aparatur || []).length,
+              totalBpd: (st.tables.Kelembagaan_BPD || []).length,
+              totalLkd: 642, totalArsip: (st.tables.Save_Arsip || []).length, totalDokumen: 12,
+              mutasi: { periode: currentPeriode(), lahirL: 28, lahirP: 24, matiL: 5, matiP: 4, datangL: 19, datangP: 17, pindahL: 11, pindahP: 9 },
+              perDesa: DESA_15.map(function (d) { return peta[d]; })
+            }
+          };
+        }
+
         if (a === 'auth.login') {
           var un = String(pay.username || '').trim().toLowerCase();
           var pw = String(pay.password || '');
