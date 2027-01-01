@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2.5.0">
-  <link rel="stylesheet" href="css/landing.css?v=2.5.0">
+  <link rel="stylesheet" href="css/style.css?v=2.6.0">
+  <link rel="stylesheet" href="css/landing.css?v=2.6.0">
   <style>
     /* Pengaman ukuran logo & scroll modal anti-cache */
     .emblem-box.is-logo { width: 94px !important; height: 94px !important; border-radius: 22px !important; background: #FFFFFF !important; padding: 3px !important; overflow: hidden !important; }
@@ -268,21 +268,16 @@
       </div>
     </div>
 
-    <!-- 4. Peta Sebaran 3D Luas (Interaktif Sentuh 360°) + Data Kependudukan Lengkap -->
+    <!-- 4. Peta Sebaran 3D Kecamatan Mataraman + Data Kependudukan Lengkap -->
     <div class="lp-pop-sec" id="lpDataPenduduk">
       <div class="lp-container">
-        <!-- Judul & Penjelasan di Atas Peta -->
+        <!-- Judul Bersih di Atas Peta (Tanpa Keterangan/Penjelasan 360°) -->
         <div class="lp-pop-header" data-lp="up">
-          <span class="lp-welcome-pill" style="margin-bottom:12px">
-            <span class="dot-online"></span>
-            <span>Peta Wilayah 3D Interaktif 360° • 15 Desa</span>
-          </span>
           <h2 class="lp-h2">Data Kependudukan Lengkap 15 Desa, Akurat &amp; Terbuka</h2>
-          <p class="lp-sub">Sentuh dan geser peta 3D di bawah ini untuk memutar tampilan hingga <b>360°</b>, klik titik desa pada peta, atau pilih wilayah melalui bar filter di bawah peta untuk melihat rincian kependudukan Kecamatan Mataraman.</p>
         </div>
 
-        <!-- Panggung Peta 3D Lebih Luas (Diam Saat Tidak Disentuh, Putar 360° Saat Disentuh/Digeser) -->
-        <div class="lp-map-stage" id="lpMapStage" data-lp="up" data-delay="80" aria-label="Peta 3D Interaktif 360 Derajat Kecamatan Mataraman"></div>
+        <!-- Panggung Peta 3D Ukuran Standar Landing Page (Gerak Maks 45° Atas/Samping + Pergantian Populasi Titik Desa) -->
+        <div class="lp-map-stage" id="lpMapStage" data-lp="up" data-delay="80" aria-label="Peta Wilayah 15 Desa Kecamatan Mataraman"></div>
 
         <!-- Bar Pilihan Wilayah Desa & Rincian Tampilan di Bawah Peta -->
         <div class="lp-pop-controls-wrap" data-lp="up" data-delay="130">
@@ -299,7 +294,7 @@
               <div class="lp-pill-meta">
                 <label for="lpSelMode">Rincian Tampilan</label>
                 <select id="lpSelMode">
-                  <option value="BOTH">Kartu Statistik &amp; Tabel 15 Desa</option>
+                  <option value="BOTH">Kartu Demografi &amp; Tabel 15 Desa</option>
                   <option value="TABLE_ONLY">Fokus Tabel Kependudukan 15 Desa</option>
                 </select>
               </div>
@@ -310,11 +305,11 @@
           </div>
         </div>
 
-        <!-- Panel Rincian Data Penduduk Lengkap (Kartu Terpisah + Tabel Kependudukan 15 Desa) -->
+        <!-- Panel Rincian Data Penduduk Lengkap (Murni Kependudukan + Tabel 15 Desa) -->
         <div class="lp-pop-detail-box" id="lpPopDetailBox" data-lp="up">
           <div class="lp-pop-detail-head">
             <div>
-              <span class="pill-badge teal">STATISTIK KEPENDUDUKAN &amp; KELEMBAGAAN SI-MATRA</span>
+              <span class="pill-badge teal">STATISTIK KEPENDUDUKAN SI-MATRA</span>
               <h3 id="lpPopScopeTitle" style="margin:6px 0 0;font-size:20px;font-weight:800">Akumulasi Seluruh 15 Desa Kecamatan Mataraman</h3>
             </div>
             <button type="button" class="lp-pill-btn outline" data-open-login="1">Kelola Data (Operator) →</button>
@@ -687,9 +682,9 @@
 
   <!-- Pustaka SheetJS (.xlsx) dengan fallback ekspor bawaan bila offline -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
-  <script src="js/config.js?v=2.5.0" defer></script>
-  <script src="js/demo-data.js?v=2.5.0" defer></script>
-  <script src="js/landing.js?v=2.5.0" defer></script>
-  <script src="js/app.js?v=2.5.0" defer></script>
+  <script src="js/config.js?v=2.6.0" defer></script>
+  <script src="js/demo-data.js?v=2.6.0" defer></script>
+  <script src="js/landing.js?v=2.6.0" defer></script>
+  <script src="js/app.js?v=2.6.0" defer></script>
 </body>
 </html>

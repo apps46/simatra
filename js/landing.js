@@ -68,13 +68,15 @@
     stats: buildBaselineStats(),
     selectedDesa: 'ALL',
     hoverDesa: '',
+    tourIdx: 5, // Mulai pergantian sorotan penduduk dari Desa Mataraman
     rotX: 0,
     rotY: 0,
     suppressPinClick: false,
     viewMode: 'BOTH',
     slideIdx: 0,
     observer: null,
-    autoSlideTimer: null
+    autoSlideTimer: null,
+    mapTourTimer: null
   };
 
   /* Ambil snapshot terakhir dari localStorage bila pernah tersimpan */
@@ -218,11 +220,9 @@
     animateValue(document.getElementById('lpCntArsip'), (s.totalArsip || 0) + (s.totalDokumen || 0));
   }
 
-  /* ---------- Render Peta 3D Luas (Diam Default, Tanpa Kilauan, Interaktif Putar 360° Saat Disentuh) ---------- */
-  function normDeg(deg) {
-    var d = Math.round(deg) % 360;
-    if (d < 0) d += 360;
-    return d;
+  /* ---------- Render Peta 3D Ukuran Standar (Maks 45° Atas/Samping + Pergantian Populasi Titik Desa) ---------- */
+  function clamp45(deg) {
+    return Math.max(-45, Math.min(45, deg));
   }
 
   function applyMap3dRotation() {
@@ -230,29 +230,31 @@
     if (tilt) {
       tilt.style.transform = 'rotateX(' + LPState.rotX.toFixed(2) + 'deg) rotateY(' + LPState.rotY.toFixed(2) + 'deg)';
     }
-    var angEl = document.getElementById('lpMapAngleInfo');
-    if (angEl) {
-      angEl.textContent = normDeg(LPState.rotY) + '°';
-    }
   }
 
-  function updateMapHudInfo() {
-    var s = LPState.stats;
-    var activeDesa = (LPState.selectedDesa && LPState.selectedDesa !== 'ALL') ? LPState.selectedDesa : LPState.hoverDesa;
+  function getActiveSpotlightDesa() {
+    if (LPState.selectedDesa && LPState.selectedDesa !== 'ALL') return LPState.selectedDesa;
+    if (LPState.hoverDesa) return LPState.hoverDesa;
+    var pin = MAP_PINS[LPState.tourIdx % MAP_PINS.length];
+    return pin ? pin.desa : 'Mataraman';
+  }
+
+  function updateMapSpotlightOnly() {
+    var wrap = document.getElementById('lpMapStage');
+    if (!wrap) return;
+    var spotDesa = getActiveSpotlightDesa();
+    var byName = {};
+    (LPState.stats.perDesa || []).forEach(function (d) { byName[d.desa] = d; });
+    var dObj = byName[spotDesa] || { desa: spotDesa, total: 0, l: 0, p: 0 };
+
+    Array.prototype.forEach.call(wrap.querySelectorAll('.lp-beacon'), function (b) {
+      b.classList.toggle('is-spot', b.getAttribute('data-pin-desa') === spotDesa);
+    });
+
     var hudTxt = document.getElementById('lpMapHudText');
     var hudSub = document.getElementById('lpMapHudSub');
-    if (!hudTxt || !hudSub) return;
-
-    if (activeDesa) {
-      var byName = {};
-      (s.perDesa || []).forEach(function (d) { byName[d.desa] = d; });
-      var dObj = byName[activeDesa] || { total: 0, l: 0, p: 0 };
-      hudTxt.textContent = 'Desa ' + activeDesa + ' • ' + fmt(dObj.total) + ' Jiwa';
-      hudSub.textContent = 'Laki-laki: ' + fmt(dObj.l) + ' | Perempuan: ' + fmt(dObj.p);
-    } else {
-      hudTxt.textContent = 'Kecamatan Mataraman (15 Desa) • ' + fmt(s.totalPenduduk) + ' Jiwa';
-      hudSub.textContent = 'Laki-laki: ' + fmt(s.totalL) + ' | Perempuan: ' + fmt(s.totalP);
-    }
+    if (hudTxt) hudTxt.textContent = 'Desa ' + spotDesa + ' • ' + fmt(dObj.total) + ' Jiwa';
+    if (hudSub) hudSub.textContent = 'Laki-laki: ' + fmt(dObj.l) + ' • Perempuan: ' + fmt(dObj.p);
   }
 
   function renderMapPins() {
@@ -260,47 +262,35 @@
     if (!wrap) return;
     var byName = {};
     (LPState.stats.perDesa || []).forEach(function (d) { byName[d.desa] = d; });
-    var selDesa = (LPState.selectedDesa && LPState.selectedDesa !== 'ALL') ? LPState.selectedDesa : '';
+    var spotDesa = getActiveSpotlightDesa();
 
     var beaconsHtml = MAP_PINS.map(function (pin) {
       var dObj = byName[pin.desa] || { total: 0 };
-      var isSpot = selDesa === pin.desa ? ' is-spot' : '';
+      var isSpot = spotDesa === pin.desa ? ' is-spot' : '';
       return '<button type="button" class="lp-beacon' + isSpot + '" style="left:' + pin.left + ';top:' + pin.top + '" data-pin-desa="' + esc(pin.desa) + '" aria-label="Pilih Desa ' + esc(pin.desa) + '">' +
-        '<span class="lp-beacon-tag">' + esc(pin.desa) + ' • ' + fmt(dObj.total) + '</span>' +
+        '<span class="lp-beacon-tag">Desa ' + esc(pin.desa) + ' • <b>' + fmt(dObj.total) + ' Jiwa</b></span>' +
         '<span class="lp-beacon-core"></span>' +
       '</button>';
     }).join('');
 
     wrap.innerHTML =
-      '<div class="lp-map3d-toolbar">' +
-        '<div class="lp-map3d-hint">' +
-          '<span>✋ Sentuh &amp; Geser Putar 360°</span>' +
-          '<span style="opacity:.5">|</span>' +
-          '<span class="tabular" id="lpMapAngleInfo">' + normDeg(LPState.rotY) + '°</span>' +
-        '</div>' +
-        '<div class="lp-map3d-controls">' +
-          '<button type="button" class="lp-map-ctrl-btn" data-map-rot="-45" title="Putar Kiri 45 Derajat">⟲ -45°</button>' +
-          '<button type="button" class="lp-map-ctrl-btn" data-map-rot="45" title="Putar Kanan 45 Derajat">⟳ +45°</button>' +
-          '<button type="button" class="lp-map-ctrl-btn" data-map-reset="1" title="Kembalikan Posisi Peta Semula">↺ Reset</button>' +
-        '</div>' +
-      '</div>' +
       '<div class="lp-map3d-shadow" aria-hidden="true"></div>' +
       '<div class="lp-map3d-OrbitWrap">' +
         '<div class="lp-map3d-tilt" id="lpMap3dTilt">' +
-          '<img src="assets/peta-3d-mataraman.png?v=2.5.0" alt="Peta 3D Wilayah 15 Desa Kecamatan Mataraman" class="lp-map3d-img" width="820" height="656" draggable="false">' +
+          '<img src="assets/peta-3d-mataraman.png?v=2.6.0" alt="Peta Wilayah 15 Desa Kecamatan Mataraman" class="lp-map3d-img" width="510" height="408" draggable="false">' +
           beaconsHtml +
         '</div>' +
       '</div>' +
       '<div class="lp-map3d-hud">' +
         '<div class="lp-hud-left">' +
-          '<span class="lp-hud-live">PETA 3D 360°</span>' +
+          '<span class="lp-hud-live">DATA PENDUDUK</span>' +
           '<span class="lp-hud-text tabular" id="lpMapHudText"></span>' +
         '</div>' +
         '<span class="lp-hud-sub tabular" id="lpMapHudSub"></span>' +
       '</div>';
 
     applyMap3dRotation();
-    updateMapHudInfo();
+    updateMapSpotlightOnly();
   }
 
   function renderPopulationDetail() {
@@ -309,11 +299,8 @@
     var mut = s.mutasi || { periode: '-', lahirL: 0, lahirP: 0, matiL: 0, matiP: 0, datangL: 0, datangP: 0, pindahL: 0, pindahP: 0 };
 
     var targetTot = s.totalPenduduk, targetL = s.totalL, targetP = s.totalP;
-    var targetRt = s.totalRtTerlapor || 0;
-    var targetApr = s.totalAparatur || 0;
-    var targetBpd = s.totalBpd || 0;
-    var targetLkd = s.totalLkd || 0;
     var labelCakupan = 'Akumulasi Seluruh 15 Desa Kecamatan Mataraman';
+    var subPopLabel = 'Jiwa Terdata di 15 Desa Aktif';
 
     if (sel && sel !== 'ALL') {
       var found = (s.perDesa || []).filter(function (x) { return x.desa === sel; })[0];
@@ -321,11 +308,8 @@
         targetTot = found.total;
         targetL = found.l;
         targetP = found.p;
-        targetRt = found.rtTerlapor || 0;
-        targetApr = found.aparatur || 0;
-        targetBpd = (found.bpd != null) ? found.bpd : Math.round((s.totalBpd || 0) / 15);
-        targetLkd = found.lkd || 0;
-        labelCakupan = 'Profil Demografi & Kelembagaan Desa ' + sel;
+        labelCakupan = 'Profil Kependudukan Wilayah Desa ' + sel;
+        subPopLabel = 'Jiwa Terdata di Desa ' + sel;
       }
     }
 
@@ -335,27 +319,23 @@
     var titleEl = document.getElementById('lpPopScopeTitle');
     if (titleEl) titleEl.textContent = labelCakupan;
 
+    /* Kartu Statistik Murni Kependudukan (Tanpa Jumlah Aparat, BPD & Pengurus LKD) */
     var cardsEl = document.getElementById('lpDemogCards');
     if (cardsEl) {
       var showCards = (LPState.viewMode !== 'TABLE_ONLY');
       cardsEl.hidden = !showCards;
       cardsEl.innerHTML =
         '<div class="lp-demog-cards-3">' +
-          '<div class="lp-demog-card"><div class="k">Total Penduduk</div><div class="v tabular" style="color:var(--lp-blue)">' + fmt(targetTot) + '</div><div class="s">Jiwa Terdata Aktif</div></div>' +
-          '<div class="lp-demog-card"><div class="k">Laki-Laki (L)</div><div class="v tabular">' + fmt(targetL) + '</div><div class="s">' + pctL + '% dari populasi</div></div>' +
-          '<div class="lp-demog-card"><div class="k">Perempuan (P)</div><div class="v tabular">' + fmt(targetP) + '</div><div class="s">' + pctP + '% dari populasi</div></div>' +
-        '</div>' +
-        '<div class="lp-demog-cards-3">' +
-          '<div class="lp-demog-card"><div class="k">Jumlah Aparat</div><div class="v tabular" style="color:#0284C7">' + fmt(targetApr) + '</div><div class="s">Aparatur Pemerintah Desa</div></div>' +
-          '<div class="lp-demog-card"><div class="k">Jumlah BPD</div><div class="v tabular" style="color:#7C3AED">' + fmt(targetBpd) + '</div><div class="s">Anggota Kelembagaan BPD</div></div>' +
-          '<div class="lp-demog-card"><div class="k">Jumlah Pengurus LKD</div><div class="v tabular" style="color:#0D9488">' + fmt(targetLkd) + '</div><div class="s">7 Lembaga LKD • ' + fmt(targetRt) + ' RT/RW</div></div>' +
+          '<div class="lp-demog-card is-primary" style="--card-accent:#0057D9"><div class="k">Total Penduduk</div><div class="v tabular" style="color:var(--lp-blue)">' + fmt(targetTot) + '</div><div class="s">' + esc(subPopLabel) + '</div></div>' +
+          '<div class="lp-demog-card is-primary" style="--card-accent:#0284C7"><div class="k">Laki-Laki (L)</div><div class="v tabular">' + fmt(targetL) + '</div><div class="s">' + pctL + '% dari total populasi</div></div>' +
+          '<div class="lp-demog-card is-primary" style="--card-accent:#0D9488"><div class="k">Perempuan (P)</div><div class="v tabular">' + fmt(targetP) + '</div><div class="s">' + pctP + '% dari total populasi</div></div>' +
         '</div>' +
         (sel === 'ALL'
           ? '<div class="lp-demog-cards">' +
-              '<div class="lp-demog-card"><div class="k">Kelahiran (' + esc(mut.periode) + ')</div><div class="v tabular" style="color:#16A34A">+' + fmt(mut.lahirL + mut.lahirP) + '</div><div class="s">L: ' + fmt(mut.lahirL) + ' • P: ' + fmt(mut.lahirP) + '</div></div>' +
-              '<div class="lp-demog-card"><div class="k">Pendatang (' + esc(mut.periode) + ')</div><div class="v tabular" style="color:#0284C7">+' + fmt(mut.datangL + mut.datangP) + '</div><div class="s">L: ' + fmt(mut.datangL) + ' • P: ' + fmt(mut.datangP) + '</div></div>' +
-              '<div class="lp-demog-card"><div class="k">Pindah (' + esc(mut.periode) + ')</div><div class="v tabular" style="color:#D97706">-' + fmt(mut.pindahL + mut.pindahP) + '</div><div class="s">L: ' + fmt(mut.pindahL) + ' • P: ' + fmt(mut.pindahP) + '</div></div>' +
-              '<div class="lp-demog-card"><div class="k">Meninggal (' + esc(mut.periode) + ')</div><div class="v tabular" style="color:#DC2626">-' + fmt(mut.matiL + mut.matiP) + '</div><div class="s">L: ' + fmt(mut.matiL) + ' • P: ' + fmt(mut.matiP) + '</div></div>' +
+              '<div class="lp-demog-card" style="--card-accent:#16A34A"><div class="k">Kelahiran (' + esc(mut.periode) + ')</div><div class="v tabular" style="color:#16A34A">+' + fmt(mut.lahirL + mut.lahirP) + '</div><div class="s">L: ' + fmt(mut.lahirL) + ' • P: ' + fmt(mut.lahirP) + '</div></div>' +
+              '<div class="lp-demog-card" style="--card-accent:#0284C7"><div class="k">Pendatang (' + esc(mut.periode) + ')</div><div class="v tabular" style="color:#0284C7">+' + fmt(mut.datangL + mut.datangP) + '</div><div class="s">L: ' + fmt(mut.datangL) + ' • P: ' + fmt(mut.datangP) + '</div></div>' +
+              '<div class="lp-demog-card" style="--card-accent:#D97706"><div class="k">Pindah (' + esc(mut.periode) + ')</div><div class="v tabular" style="color:#D97706">-' + fmt(mut.pindahL + mut.pindahP) + '</div><div class="s">L: ' + fmt(mut.pindahL) + ' • P: ' + fmt(mut.pindahP) + '</div></div>' +
+              '<div class="lp-demog-card" style="--card-accent:#DC2626"><div class="k">Meninggal (' + esc(mut.periode) + ')</div><div class="v tabular" style="color:#DC2626">-' + fmt(mut.matiL + mut.matiP) + '</div><div class="s">L: ' + fmt(mut.matiL) + ' • P: ' + fmt(mut.matiP) + '</div></div>' +
             '</div>'
           : '');
     }
@@ -524,20 +504,6 @@
         openLandingPage();
         return;
       }
-      var rotBtn = e.target.closest('[data-map-rot]');
-      if (rotBtn) {
-        e.preventDefault();
-        LPState.rotY += Number(rotBtn.getAttribute('data-map-rot') || 0);
-        applyMap3dRotation();
-        return;
-      }
-      if (e.target.closest('[data-map-reset]')) {
-        e.preventDefault();
-        LPState.rotX = 0;
-        LPState.rotY = 0;
-        applyMap3dRotation();
-        return;
-      }
       var pinBtn = e.target.closest('[data-pin-desa]');
       if (pinBtn) {
         if (LPState.suppressPinClick) {
@@ -604,7 +570,7 @@
 
     window.addEventListener('resize', updateSliderTransform);
 
-    /* Interaksi Sentuh & Geser (Touch / Mouse Drag) 360° Penuh pada Peta 3D (Diam bila tidak disentuh) */
+    /* Interaksi Sentuh & Geser Peta 3D (Dibatasi Maksimal Atas/Bawah 45° & Samping Kiri/Kanan 45°) */
     var mapStage = document.getElementById('lpMapStage');
     if (mapStage) {
       var dragActive = false;
@@ -612,7 +578,6 @@
       var lastX = 0, lastY = 0, movedDist = 0;
 
       mapStage.addEventListener('pointerdown', function (ev) {
-        if (ev.target.closest('.lp-map3d-controls')) return;
         dragActive = true;
         activePointerId = ev.pointerId;
         lastX = ev.clientX;
@@ -627,7 +592,7 @@
           var hName = hovPin ? hovPin.getAttribute('data-pin-desa') : '';
           if (hName !== LPState.hoverDesa) {
             LPState.hoverDesa = hName;
-            updateMapHudInfo();
+            updateMapSpotlightOnly();
           }
           return;
         }
@@ -643,8 +608,8 @@
             try { mapStage.setPointerCapture(ev.pointerId); } catch (err) {}
           }
           LPState.suppressPinClick = true;
-          LPState.rotY += dx * 0.65;
-          LPState.rotX -= dy * 0.55;
+          LPState.rotY = clamp45(LPState.rotY + dx * 0.42);
+          LPState.rotX = clamp45(LPState.rotX - dy * 0.42);
           applyMap3dRotation();
         }
       });
@@ -655,6 +620,9 @@
         dragActive = false;
         activePointerId = null;
         mapStage.classList.remove('is-dragging');
+        LPState.rotX = 0;
+        LPState.rotY = 0;
+        applyMap3dRotation();
         setTimeout(function () { LPState.suppressPinClick = false; }, 60);
       };
 
@@ -663,10 +631,21 @@
       mapStage.addEventListener('mouseleave', function () {
         if (LPState.hoverDesa) {
           LPState.hoverDesa = '';
-          updateMapHudInfo();
+          updateMapSpotlightOnly();
         }
       });
     }
+
+    /* Pergerakan Pergantian Jumlah Penduduk Otomatis pada 15 Titik Desa di Peta */
+    LPState.mapTourTimer = setInterval(function () {
+      var lp = document.getElementById('landingView');
+      if (!lp || lp.hidden) return;
+      if (LPState.selectedDesa !== 'ALL') return;
+      if (LPState.hoverDesa) return;
+      if (mapStage && mapStage.classList.contains('is-dragging')) return;
+      LPState.tourIdx = (LPState.tourIdx + 1) % MAP_PINS.length;
+      updateMapSpotlightOnly();
+    }, 2400);
 
     /* Scroll-Spy Indikator Menu Header Aktif Saat Menggulir */
     var navLinks = Array.prototype.slice.call(document.querySelectorAll('.lp-nav-links a[href^="#"]'));
